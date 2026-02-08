@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#ffe4e1;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    color:#ff6b81;
+    animation: float 8s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh) scale(0.5); opacity:0;}
+    50%{opacity:1;}
+    100%{transform:translateY(-10vh) scale(1.2); opacity:0;}
+}
+
+/* Card */
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    position:relative;
+    z-index:2;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#noBtn{
+    background:#ddd;
+    position:absolute;
+}
+
+/* Success screen */
+#success{
+    display:none;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#ffe4e1;
+    text-align:center;
+    padding-top:60px;
+    overflow:auto;
+}
+
+/* Heart beat */
+.beat{
+    font-size:60px;
+    animation:beat 1s infinite;
+}
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* Photo grid */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,200px);
+    gap:15px;
+    justify-content:center;
+    margin-top:30px;
+}
+.grid img{
+    width:200px;
+    height:200px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/* Letter */
+.letter{
+ .openBtn{
+    background:#ff4d6d;
+    color:white;
+    padding:12px 28px;
+    border-radius:12px;
+    cursor:pointer;
+    display:inline-block;
+    margin-top:20px;
+    font-weight:bold;
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* white letter paper */
+.letterContent{
+    display:none;
+    margin-top:20px;
+    background:white;
+    color:black;
+    padding:25px;
+    width:420px;
+    max-width:90%;
+    margin-left:auto;
+    margin-right:auto;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:left;
+}
+
+/* I love you center */
+.loveText{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:20px;
+}
+/* when clicked show letter */
+#toggleLetter:checked + .openBtn + .letterContent{
+    display:block;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="proposal" class="card">
+    <h1>Will You Be Mine? ❤️</h1>
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+</div>
+
+<div id="success">
+    <div class="beat">❤️</div>
+    <h1>I Knew You'd Say Yes!</h1>
+    <h2>Happy Valentine's Day!</h2>
+
+    <div class="grid">
+        <img src="https://i.postimg.cc/ZqtxZQWR/Whats-App-Image-2026-02-08-at-2-43-46-PM.jpg">
+        <img src="https://i.postimg.cc/gjT37SCD/Whats-App-Image-2026-02-08-at-2-43-45-PM.jpg">
+        <img src="https://i.postimg.cc/x1HLsPtt/Whats-App-Image-2026-02-08-at-2-43-46-PM-(1).jpg">
+    </div>
+
+    <div class="letter">
+
+    <input type="checkbox" id="toggleLetter" hidden>
+
+    <label for="toggleLetter" class="openBtn">Open Letter 💌</label>
+
+    <div class="letterContent">
+        <h3>Letter for You 📜</h3>
+        <p>
+        From the moment you came into my life, everything became brighter.
+        Your smile, your kindness, and your love make every day special.
+        This little page is just a small way of saying how much you mean to me.
+        </p>
+
+        <p class="loveText">I love you 💕</p>
+    </div>
+
+</div>
+
+<script>
+/* Floating hearts generator */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+20)+"px";
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+},400);
+
+/* NO button moving */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.top=Math.random()*200+"px";
+    noBtn.style.left=Math.random()*200+"px";
+});
+
+/* YES button */
+document.getElementById("yesBtn").onclick=()=>{
+    document.getElementById("proposal").style.display="none";
+    document.getElementById("success").style.display="block";
+};
+</script>
+
+</body>
+</html>
